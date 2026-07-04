@@ -1,0 +1,93 @@
+<!-- *******************************************************
+Nom ......... : index.html
+Rôle ........ : Interface web de détection de sourires en temps réel avec webcam
+Auteur ...... : Hajer KAOUACHE
+Version ..... : V0.1 du 19/05/2026
+Licence ..... : Réalisé dans le cadre du cours UE Outils informatiques collaboratifs (Exercice Bonus 3.2)
+Usage ....... : python -m http.server 9000
+******************************************************* -->
+
+<!doctype html>
+<html lang="fr">
+
+<head>
+
+  <!-- Encodage UTF-8 -->
+  <meta charset="utf-8">
+
+  <!-- Adaptation mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC"
+    crossorigin="anonymous"
+  >
+
+  <!-- Bootstrap JS -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous">
+  </script>
+
+  <!-- Titre de la page -->
+  <title>Détection de Sourires</title>
+
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Titre principal -->
+    <h1 class="my-3">Détection de Sourires</h1>
+
+    <!-- Formulaire de sélection de webcam -->
+    <form id="form-connect">
+
+      <div class="input-group mb-3">
+
+        <!-- Liste des webcams -->
+        <select id="camera-select"></select>
+
+        <!-- Bouton de démarrage -->
+        <button
+
+          class="btn btn-success"
+          type="submit"
+          id="button-start"
+        >
+          Démarrer
+        </button>
+
+      </div>
+
+    </form>
+
+    <!-- Zone vidéo + canvas -->
+    <div class="position-relative">
+
+      <!-- Flux vidéo webcam -->
+      <video id="video"></video>
+
+      <!-- Canvas affichant les rectangles -->
+      <canvas
+
+        id="canvas"
+        class="position-absolute top-0 start-0">
+
+      </canvas>
+
+    </div>
+
+  </div>
+
+  <!-- Chargement du script JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+
+</html>
